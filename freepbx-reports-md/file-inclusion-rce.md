@@ -1,6 +1,5 @@
 # FreePBX Admin Panel — File Inclusion RCE
 
-> **Security Vulnerability Report** · English translation of the original report *freepbx后台文件包含rce.docx*
 
 An attacker with administrator access can chain an unvalidated module upload with a local file inclusion in the FreePBX administration panel to execute arbitrary code on the PBX server.
 
@@ -253,4 +252,3 @@ rawname=../../_cache/1
 
 > Exploit details are provided for authorised security testing and defensive research.
 >
-> English translation of the original report *freepbx后台文件包含rce.docx*.
