@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreePBX RCE Reports</title>
+<style>
+  :root{--bg:#f4f5f7;--card:#fff;--ink:#1c2128;--muted:#5b6472;--line:#e3e6eb;--accent:#c62828;--accent-soft:#fdecec}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.65 "Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+  .hero{color:#fff;padding:68px 0 56px;border-bottom:4px solid var(--accent);
+    background:radial-gradient(1100px 380px at 12% -20%,rgba(198,40,40,.32),transparent 62%),
+               linear-gradient(135deg,#141922,#1b2230 55%,#151a23)}
+  .kicker{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#ff8a80;font-weight:700}
+  h1{font-size:clamp(30px,4.6vw,44px);line-height:1.12;margin:14px 0 16px;letter-spacing:-.6px}
+  h1 span{color:#ff8a80}
+  .lead{max-width:760px;color:#b9c2cf;font-size:17px;margin:0}
+  main{padding:44px 0 10px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:0 0 40px}
+  .card{display:block;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);
+    border-radius:14px;padding:24px 26px;color:inherit;text-decoration:none;
+    box-shadow:0 14px 34px -26px rgba(16,24,40,.4);transition:transform .15s ease,box-shadow .15s ease}
+  .card:hover{transform:translateY(-2px);box-shadow:0 20px 40px -24px rgba(16,24,40,.45);text-decoration:none}
+  .chip{display:inline-block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;
+    color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 10px;margin-bottom:12px}
+  .card h2{margin:0 0 8px;font-size:20px;letter-spacing:-.2px}
+  .card p{margin:0 0 14px;font-size:14.5px;color:var(--muted)}
+  .meta{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+  .meta b{color:#2c3440;font-weight:600}
+  .open{color:var(--accent);font-weight:600;font-size:14px}
+  footer{padding:26px 0 46px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;margin-top:20px}
+  footer p{margin:0}
+  @media (max-width:720px){.grid{grid-template-columns:1fr}.wrap{padding:0 18px}.hero{padding:52px 0 46px}}
+  @media print{.hero{background:#fff;color:#000;border-bottom:2px solid var(--accent)}h1 span,.kicker{color:var(--accent)}.lead{color:#333}.card{break-inside:avoid}footer{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Vulnerability Research · FreePBX</div>
+    <h1>FreePBX Admin Panel<br><span>Authenticated RCE Reports</span></h1>
+    <p class="lead">Two authenticated remote code execution chains in the FreePBX administration panel, affecting versions 15, 16, 17 and the latest GitHub code. English translations of the original Chinese write-ups.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+
+    <a class="card" href="file-inclusion-rce/">
+      <span class="chip">File inclusion</span>
+      <h2>Admin Panel File Inclusion RCE</h2>
+      <p>An unvalidated module upload writes arbitrary files into <code>admin/modules/_cache</code>; a user-controlled <code>rawname</code> parameter is then concatenated into <code>include()</code>, executing the uploaded file.</p>
+      <div class="meta"><b>Affected:</b> 15 / 16 / 17 + latest GitHub &nbsp;·&nbsp; <b>Privileges:</b> administrator</div>
+      <p class="open">Read the report →</p>
+    </a>
+
+    <a class="card" href="backup-upload-rce/">
+      <span class="chip">Path traversal</span>
+      <h2>Backup Upload Path Traversal RCE</h2>
+      <p>The backup restore upload handler concatenates <code>dzuuid</code>, filename and <code>dzchunkindex</code> into a path without filtering <code>../</code>, allowing the <code>asterisk</code> user's crontab to be overwritten with a reverse-shell job.</p>
+      <div class="meta"><b>Affected:</b> 15 / 16 / 17 + latest GitHub &nbsp;·&nbsp; <b>Privileges:</b> administrator</div>
+      <p class="open">Read the report →</p>
+    </a>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Exploit details are provided for authorised security testing and defensive research. Source documents: “freepbx后台文件包含rce.docx” and “freepbx后台rce.docx”.</p>
+  </div>
+</footer>
+
+</body>
+</html>
