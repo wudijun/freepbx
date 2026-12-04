@@ -1,7 +1,5 @@
 # FreePBX Admin Panel — Backup Upload Path Traversal RCE
 
-> **Security Vulnerability Report** · English translation of the original report *freepbx后台rce.docx*
-
 An attacker with administrator access can abuse the backup restore upload handler to traverse out of the upload directory and overwrite the `asterisk` user's crontab with a reverse-shell job — achieving remote code execution.
 
 `Authenticated RCE` · `Path traversal → crontab overwrite` · `Affects v15 / v16 / v17`
@@ -225,4 +223,3 @@ The same access can also be used to write a webshell. A PHP webshell placed in t
 
 > Exploit details are provided for authorised security testing and defensive research.
 >
-> English translation of the original report *freepbx后台rce.docx*.
